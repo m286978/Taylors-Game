@@ -11,17 +11,16 @@ clock = pygame.time.Clock()
 running = True
 
 background = make_background()
-
 while running:
     # poll for events
     # pygame.QUIT event means the user clicked X to close your window
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-        # pass the event to our player
-        background.blit(background_load, (x,y))
 
-    
+ #simplifies the process of loading tiles, by using a var
+
+    screen.blit(background, (0,0))
     pygame.display.flip()
 
     clock.tick(60)
