@@ -2,8 +2,10 @@ import pygame
 from random import randint
 from width_height import *
 from game_background import make_background
+import Player
 
 pygame.init()
+
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Starry Night")
@@ -27,3 +29,5 @@ while running:
   # limits FPS to 60
 
 pygame.quit()
+
+player = Player
