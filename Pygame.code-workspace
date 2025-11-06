@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "../../GitHub/Pygame"
+		},
+		{
+			"path": "../PYGAME/__pycache__"
+		},
+		{
+			"path": "../PYGAME/assets"
+		},
+		{
+			"path": "../PYGAME/background"
+		},
+		{
+			"path": "../PYGAME/game"
+		},
+		{
+			"path": "../PYGAME/parameters"
+		}
+	],
+	"settings": {}
+}
