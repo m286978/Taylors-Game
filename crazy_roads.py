@@ -2,7 +2,6 @@ import pygame
 from random import randint
 from width_height import *
 from game_background import make_background
-import Player
 
 pygame.init()
 
@@ -11,6 +10,7 @@ screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Starry Night")
 clock = pygame.time.Clock()
 running = True
+
 
 background = make_background()
 while running:
@@ -22,6 +22,7 @@ while running:
 
  #simplifies the process of loading tiles, by using a var
 
+
     screen.blit(background, (0,0))
     pygame.display.flip()
 
@@ -30,4 +31,3 @@ while running:
 
 pygame.quit()
 
-player = Player

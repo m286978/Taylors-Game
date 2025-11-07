@@ -59,7 +59,7 @@ def make_background():
     blue_green_planet_load = pygame.image.load(blue_green_planet).convert_alpha()
     blue_green_planet_load = pygame.transform.scale_by(blue_green_planet_load, 0.25)
 
-    grey_planet = 'assets\kenney_planets\Planets\planet07.png'
+    grey_planet = 'assets/kenney_planets/Planets/planet07.png'
     grey_planet_load = pygame.image.load(grey_planet).convert_alpha()
     grey_planet_load = pygame.transform.scale_by(grey_planet_load, 0.10)
 
