@@ -2,20 +2,22 @@ import pygame
 from game_background import *
 from width_height import *
 import math 
-from pillar_movement import Pillars
+#from pillar_movement import Pillars
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, pillars , background, x = 100, y= HEIGHT /2 ):
+    def __init__(self, background, x = 100, y= HEIGHT /2 ):
         super().__init__()
         pygame.sprite.Sprite.__init__(self)
         self.x = x
         self.y = y
-        self.pillars = pillars
-        self.vx = 1
-        self.vy = 3
+        self.vx = 0
+        self.vy = 0
+        self.gravity = 0.4
+        self.jump = -4
+        self.start_game = False
 
         self.base_image = pygame.image.load('assets/kenney_space-shooter-redux/PNG/playerShip1_blue.png')
-        self.base_image = pygame.transform.flip(self.base_image, 1,1)
+        self.base_image = pygame.transform.rotate(self.base_image, 270)
         self.image = pygame.transform.rotozoom(self.base_image, 0, 1)
         self.rect = self.image.get_rect(center =(self.x,self.y))
 
@@ -31,14 +33,17 @@ class Player(pygame.sprite.Sprite):
 
     def check_boundaries(self):
         # make sure the fish remains in boundaries
-        y_bounds = (0,HEIGHT)
-        x_bounds = (0,WIDTH)
-
+        if self.y > HEIGHT:
+            self.y = HEIGHT
+            self.vy = 0
+        if self.x > WIDTH:
+            self.x = WIDTH
+            self.vx = 0
     def update(self):
-        self.x += self.vx
-        gravity = 0.5
-        self.vy += gravity
-        self.y += self.vy
+        if self.start_game:
+            gravity = 0.4
+            self.vy += gravity
+            self.y += self.vy
         # update the rect
         self.rect.center = (self.x, self.y)
 
@@ -63,28 +68,11 @@ class Player(pygame.sprite.Sprite):
 
     def check_event(self, event):
         # pass an event and check for key moves
-        if event.type == pygame.KEYDOWN:
-            if event.key in (pygame.K_SPACE, pygame.K_w):
-                self.vy = -5
-    
-            # we got a keydown event
-            #check and see if it was W key
-        1 
-        
-            
-                # player goes up
-            # check and see if it was a S key
-            #if event.key == pygame.K_s:
-                # player goes down
-               # self.vy  += 0.5
-            # move left and right
-            #if event.key == pygame.K_a:
-                # player goes back
-                #self.vx += 4
-            #if event.key == pygame.K_d:
-                # player goes forward
-                #self.vx += 0.5
 
+        if event.type == pygame.KEYDOWN: #key must be pressed
+            if event.key in (pygame.K_SPACE, pygame.K_w):
+                self.start_game = True #if key pressed is W
+                self.vy = -4
     def draw(self, screen):
         #self.rect = self.image.get_rect(center=self.rect.center)
         screen.blit(self.image, self.rect)
