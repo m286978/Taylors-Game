@@ -5,7 +5,7 @@ import math
 #from pillar_movement import Pillars
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, background, x = 100, y= HEIGHT /2 ):
+    def __init__(self, pillars, background, x = 100, y= HEIGHT /2 ):
         super().__init__()
         pygame.sprite.Sprite.__init__(self)
         self.x = x
@@ -26,6 +26,8 @@ class Player(pygame.sprite.Sprite):
         self.hit_sound = pygame.mixer.Sound('assets/kenney_space-shooter-redux/Bonus/sfx_twoTone.ogg')
         self.theta = 0
         self.background = background
+
+        self.pillars = pillars
 
     def get_theta(self):
         # get our theta based on our vx and vy
@@ -54,7 +56,7 @@ class Player(pygame.sprite.Sprite):
         self.get_theta()
 
         # check for good collision
-        colliding_bird = pygame.sprite.spritecollide(self,self.pillars,0)
+        colliding_bird = pygame.sprite.collide_rect(self.rect, pillars.rect, 0)
         # check and see if a collision occured
         if colliding_bird:
             # play sound

@@ -1,0 +1,12 @@
+#make a pillar group from the singular pillar in pillar_movement
+import pygame
+from game_background import make_background
+from pillar_movement import Pillars
+from width_height import *
+from random import choice, randint
+
+def make_pillars(screen):
+    for i in range(5):
+        new_pillar = Pillars(self, background, x=0, y = HEIGHT-HEIGHT/2)
+        new_pillar.y = randint(0, HEIGHT - 200)
+

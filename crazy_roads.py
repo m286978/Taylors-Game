@@ -5,7 +5,7 @@ from random import randint
 from width_height import *
 from game_background import make_background
 from character import Player
-from pillar_movement import Pillars
+from pillar_group import *
 from score import Score_Text
 
 pygame.init()
@@ -17,14 +17,13 @@ clock = pygame.time.Clock()
 running = True
 
 #scores = 
-pillars = []
 background = make_background()
 
+
+pillars = Pillars(background, x=0, y=HEIGHT - HEIGHT/2  )
+
 #player = Player(pillars, background, x=100, y= HEIGHT/2)
-player = Player(background,x=100, y= HEIGHT/2)
-
-pillars = Pillars(background, pillar_vx=-3, pillar_vy=0  )
-
+player = Player(pillars,background, x=100, y= HEIGHT/2, )
 
 title = Score_Text()
 
