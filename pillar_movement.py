@@ -24,9 +24,9 @@ class Pillars(pygame.sprite.Sprite):
     def update(self):
         Player.update(self)
         if self.start_game:
-            self.vy = 1
+            self.vx = 1
         else:
-            self.vy =0
+            self.vx =0
 
     def check_event(self,event):
         if event.type == pygame.KEYDOWN: #key must be pressed
