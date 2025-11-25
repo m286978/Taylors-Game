@@ -5,7 +5,7 @@ from random import randint
 from width_height import *
 from game_background import make_background
 from character import Player
-import pillar_group
+from pillar_group import make_pillars 
 from score import Score_Text
 
 pygame.init()
@@ -20,7 +20,8 @@ running = True
 background = make_background()
 
 
-pillars = make_pillars(screen,background,players)
+pillars = make_pillars(background)
+
 
 #player = Player(pillars, background, x=100, y= HEIGHT/2)
 player = Player(pillars,background, x=100, y= HEIGHT/2, )
@@ -37,9 +38,8 @@ while running:
         player.check_event(event)
 
     pillars.update()
-    pillars.draw(screen)
-
     player.update()  # handles movement
+    
     screen.blit(background, (0, 0))
 
     pillars.draw(screen)
@@ -47,7 +47,7 @@ while running:
 
     title.update()
     title.update_score(player.score)
-    
+
     title.draw(screen)
 
     pygame.display.flip()

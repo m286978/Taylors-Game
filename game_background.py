@@ -3,7 +3,7 @@ from width_height import *
 from random import choice, randint
 
 def make_background():
-    background_file = 'assets/Backgrounds/black.png' #gives path in files
+    background_file = 'assets/Backgrounds/blue.png' #gives path in files
     background_load = pygame.image.load(background_file)
     tile_width = background_load.get_width()
     tile_height = background_load.get_height()
@@ -55,14 +55,6 @@ def make_background():
         y_planet = randint(0, HEIGHT - p.get_height())
         background.blit(p,(x_planet,y_planet))
 
-    #now, we add the pillars. we will be using vx to move these in the game file.
-   # rock_file_up = 'assets/PNG/rockIce.png'
-    #rock_up_load = pygame.image.load(rock_file_up).convert_alpha()
-    #rock_up_load = pygame.transform.scale_by(rock_up_load,1.18)
-
-    #rock_up_load = pygame.transform.flip(rock_up_load, 0,1)
-
-    #rock_file_down = pygame.transform.flip(rock_up_load, 0, 1)
     return background
 
     

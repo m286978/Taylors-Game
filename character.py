@@ -5,9 +5,8 @@ import math
 #from pillar_movement import Pillars
 
 class Player(pygame.sprite.Sprite):
-    def __init__(self, pillars, background, x = 100, y= HEIGHT /2 ):
+    def __init__(self, pillars, background, x = 100, y= HEIGHT /2):
         super().__init__()
-        pygame.sprite.Sprite.__init__(self)
         self.x = x
         self.y = y
         self.vx = 0
@@ -18,16 +17,16 @@ class Player(pygame.sprite.Sprite):
 
         self.base_image = pygame.image.load('assets/kenney_space-shooter-redux/PNG/playerShip1_blue.png')
         self.base_image = pygame.transform.rotate(self.base_image, 270)
-        self.image = pygame.transform.rotozoom(self.base_image, 0, 1)
+        self.image = pygame.transform.rotozoom(self.base_image, 0, 0.8)
         self.rect = self.image.get_rect(center =(self.x,self.y))
-
-        self.score = 0
+        self.score=0
         self.score_sound = pygame.mixer.Sound('assets/kenney_space-shooter-redux/Bonus/sfx_zap.ogg')
         self.hit_sound = pygame.mixer.Sound('assets/kenney_space-shooter-redux/Bonus/sfx_twoTone.ogg')
         self.theta = 0
         self.background = background
 
         self.pillars = pillars
+
 
     def get_theta(self):
         # get our theta based on our vx and vy
@@ -41,6 +40,7 @@ class Player(pygame.sprite.Sprite):
         if self.x > WIDTH:
             self.x = WIDTH
             self.vx = 0
+
     def update(self):
         if self.start_game:
             gravity = 0.4
@@ -56,17 +56,17 @@ class Player(pygame.sprite.Sprite):
         self.get_theta()
 
         # check for good collision
-        colliding_bird = pygame.sprite.collide_rect(self.rect, pillars.rect, 0)
+        if pygame.sprite.spritecollide(self, self.pillars,True):
+            self.hit_sound.play()
         # check and see if a collision occured
-        if colliding_bird:
-            # play sound
-            self.score_sound.play()
-            self.score +=10
-            # move the collided fish to the right of the screen
-            for f in colliding_bird:
-                f.x = WIDTH+100
-                f.y = randint(0,HEIGHT)
-        
+        for pillar in self.pillars:
+            if pillar.scored == False and self.x > pillar.x:
+                self.score += 1
+                pillar.scored = True 
+                self.score_sound.play()
+
+
+        #return pygame.sprite.collide_mask(self.rect_player, self.pillars, False)
 
     def check_event(self, event):
         # pass an event and check for key moves
@@ -75,6 +75,8 @@ class Player(pygame.sprite.Sprite):
             if event.key in (pygame.K_SPACE, pygame.K_w):
                 self.start_game = True #if key pressed is W
                 self.vy = -4
+                
+                
     def draw(self, screen):
         #self.rect = self.image.get_rect(center=self.rect.center)
         screen.blit(self.image, self.rect)

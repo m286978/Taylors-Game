@@ -11,29 +11,30 @@ class Pillars(pygame.sprite.Sprite):
         self.x= x
         self.y = y
         self.vy = 0
-        self.vx= 3
-        self.start_game = False
-      
+        self.vx= 0
+        self.start_game = True
+        self.scored = False
+
         self.base_image = pygame.image.load('assets/PNG/rockIce.png')
-        self.base_image = pygame.transform.scale_by(self.base_image, 1.18)
+        self.base_image = pygame.transform.scale_by(self.base_image, 1)
         self.image= pygame.transform.flip(self.base_image, 0,1)
         self.inverted_image = pygame.transform.flip(self.image, 0, 1)
         self.rect = self.image.get_rect(center=(self.x,self.y))
-
+        self.height = self.image.get_height()
     
     def update(self):
-        Player.update(self)
         if self.start_game:
-            self.vx = 1
+            self.vx = 2
+            self.x -= self.vx
+            self.rect.x = self.x
         else:
-            self.vx =0
+            self.vx = 0
 
     def check_event(self,event):
         if event.type == pygame.KEYDOWN: #key must be pressed
             if event.key in (pygame.K_SPACE, pygame.K_w):
                 self.start_game = True #if key pressed is W
-                self.vx
+                self.vx = 4
 
     def draw(self, screen):
-         self.rect = self.image.get_rect(center=self.rect.center)
          screen.blit(self.image, self.rect)
