@@ -18,7 +18,7 @@ class Pillars(pygame.sprite.Sprite):
         self.base_image = pygame.image.load('assets/PNG/rockIce.png')
         self.base_image = pygame.transform.scale_by(self.base_image, 1)
         self.image= pygame.transform.flip(self.base_image, 0,1)
-        self.inverted_image = pygame.transform.flip(self.image, 0, 1)
+        self.inverted_image = pygame.transform.flip(self.image, 0, 0)
         self.rect = self.image.get_rect(center=(self.x,self.y))
         self.height = self.image.get_height()
     
