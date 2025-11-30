@@ -57,14 +57,14 @@ class Player(pygame.sprite.Sprite):
         self.get_theta()
 
         # check for good collision
-        if pygame.sprite.spritecollide(self, self.pillars,True):
-            self.hit_sound.play()
-        # check and see if a collision occured
-        for pillar in self.pillars:
-            if pillar.scored == False and self.x > pillar.x:
-                self.score += 1
-                pillar.scored = True 
-                self.score_sound.play()
+        # if pygame.sprite.spritecollide(self, self.pillars,True):
+        #     self.hit_sound.play()
+        # # check and see if a collision occured
+        # for pillar in self.pillars:
+        #     if pillar.scored == False and self.x > pillar.x:
+        #         self.score += 1
+        #         pillar.scored = True 
+        #         self.score_sound.play()
 
 
         #return pygame.sprite.collide_mask(self.rect_player, self.pillars, False)

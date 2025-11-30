@@ -36,13 +36,16 @@ while running:
             running = False
 
         player.check_event(event)
-
-    pillars.update()
+   
+    #pillars.update()
     player.update()  # handles movement
     
     screen.blit(background, (0, 0))
+    for p in pillars:
+        p.update()
+        p.draw(screen)
+    #pillars.draw(screen)
 
-    pillars.draw(screen)
     player.draw(screen)
 
     title.update()
