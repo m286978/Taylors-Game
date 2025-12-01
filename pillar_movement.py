@@ -3,13 +3,14 @@ import pygame
 from game_background import *
 from random import randint, choice
 from width_height import *
-from character import Player
+
 
 class Pillars(pygame.sprite.Sprite):
     def __init__(self, x):
         super().__init__()
         self.x= x
-        self.vx= 0
+        self.vx = 2
+
         self.start_game = True
         self.scored = False
 
@@ -19,17 +20,19 @@ class Pillars(pygame.sprite.Sprite):
         gap_y =300
         gap_size = 150
 
-        self.top_rect = self.top_image.get_rect(midbottom=(x,gap_y - gap_size// 2))
-        self.bottom_rect = self.bottom_image.get_rect(midtop=(x, gap_y + gap_size // 2))
+        self.top_rect = self.top_image.get_rect(bottomright=(x,gap_y - gap_size// 2))
+        self.bottom_rect = self.bottom_image.get_rect(topright=(x, gap_y + gap_size // 2))
     
         self.image = self.top_image
         self.rect = self.top_rect.copy()
+
+    
     
     def update(self):
         if self.start_game:
-            self.vx = 2
             self.top_rect.x -= self.vx
             self.bottom_rect.x -= self.vx
+            self.rect.x = self.top_rect.x
 
         else:
             self.vx = 0

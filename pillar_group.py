@@ -7,6 +7,7 @@ from random import choice, randint
 
 def make_pillars(background):
     pillars=pygame.sprite.Group()
+
     spacing = 250
     num_pillars = 100
     gap_size = 150

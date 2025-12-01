@@ -23,8 +23,10 @@ background = make_background()
 pillars = make_pillars(background)
 
 
+
 #player = Player(pillars, background, x=100, y= HEIGHT/2)
-player = Player(pillars,background, x=100, y= HEIGHT/2, )
+player = Player(pillars,background)
+
 
 title = Score_Text()
 
@@ -38,12 +40,14 @@ while running:
         player.check_event(event)
    
     #pillars.update()
-    player.update()  # handles movement
+    player.update() 
+     # handles movement
     
     screen.blit(background, (0, 0))
     for p in pillars:
         p.update()
         p.draw(screen)
+    
     #pillars.draw(screen)
 
     player.draw(screen)
@@ -53,6 +57,21 @@ while running:
 
     title.draw(screen)
 
+    if player.game_over:
+            for p in pillars: 
+                 p.vx = 0
+                 p.vy = 0
+
+            player.vx = 0
+            player.vy = 10
+            if player.game_over:
+                 title.update_final_score(player.score)
+                 title.draw(screen, game_over = True)
+
+            else:
+                 title.draw(screen)
+                 
+        
     pygame.display.flip()
 
 
