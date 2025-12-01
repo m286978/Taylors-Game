@@ -6,16 +6,19 @@ from width_height import *
 from random import choice, randint
 
 def make_pillars(background):
+    """Loops over our pillar sprite group."""
     pillars=pygame.sprite.Group()
+<<<<<<< HEAD
+=======
 
     spacing = 250
+>>>>>>> bd501c3 (Secured a game over screen and removed the character boundary.)
     num_pillars = 100
-    gap_size = 150
+    x_pos = WIDTH
 
     for i in range(num_pillars):
-        x_pos = WIDTH + i * spacing
-        y_pos= gap_size
         pillar_group = Pillars(x=x_pos)
         pillars.add(pillar_group)
+        x_pos += randint(200 , 350)
     return pillars 
 

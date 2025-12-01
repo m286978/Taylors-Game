@@ -6,8 +6,10 @@ from width_height import *
 
 
 class Pillars(pygame.sprite.Sprite):
+    """A singular pillar sprite. Combined the up and down pillars into one sprite group."""
     def __init__(self, x):
         super().__init__()
+       
         self.x= x
         self.vx = 2
 
@@ -17,16 +19,26 @@ class Pillars(pygame.sprite.Sprite):
         self.top_image = pygame.image.load('assets/PNG/rockIceDown.png').convert_alpha()
         self.bottom_image = pygame.image.load('assets/PNG/rockIce.png').convert_alpha()
 
-        gap_y =300
-        gap_size = 150
+        gap_y = randint(200, 400)  # random vertical center
+        gap_size = 120
 
+<<<<<<< HEAD
+        self.top_rect = self.top_image.get_rect(midbottom=(x, gap_y - gap_size // 2))
+        self.bottom_rect = self.bottom_image.get_rect(midtop=(x, gap_y + gap_size // 2))
+
+       
+=======
         self.top_rect = self.top_image.get_rect(bottomright=(x,gap_y - gap_size// 2))
         self.bottom_rect = self.bottom_image.get_rect(topright=(x, gap_y + gap_size // 2))
+>>>>>>> bd501c3 (Secured a game over screen and removed the character boundary.)
     
         self.image = self.top_image
         self.rect = self.top_rect.copy()
 
+<<<<<<< HEAD
+=======
     
+>>>>>>> bd501c3 (Secured a game over screen and removed the character boundary.)
     
     def update(self):
         if self.start_game:

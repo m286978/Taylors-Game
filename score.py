@@ -4,6 +4,7 @@ from width_height import *
 
 
 class Score_Text():
+    """Will display the title, instructions, game over screen, score, and final score"""
     def __init__(self):
         # load up a font
         self.title_font = pygame.font.Font('assets/kenney_space-shooter-redux/Bonus/kenvector_future_thin.ttf', 100)
@@ -18,6 +19,8 @@ class Score_Text():
         self.text_rect = self.text_surface.get_rect()
         self.title_rect.center = (WIDTH//2, HEIGHT//2)
         self.text_rect.center = (WIDTH//2, HEIGHT //1.5)
+
+        #Time it remains on screen
         self.birth_time = pygame.time.get_ticks()
         self.death_time = 5000
 
@@ -61,10 +64,18 @@ class Score_Text():
 
 
     def draw(self, screen, game_over = False):
+<<<<<<< HEAD
+        #beginning the game, blit the title and instruction text onto the screen.
+=======
+>>>>>>> bd501c3 (Secured a game over screen and removed the character boundary.)
         screen.blit(self.title_surface, self.title_rect)
         screen.blit(self.text_surface, self.text_rect)
         screen.blit(self.score_surface, (20,20))
 
         if game_over:
+<<<<<<< HEAD
+            #if the player hits the pillar rect, the game over text and score will be displayed.
+=======
+>>>>>>> bd501c3 (Secured a game over screen and removed the character boundary.)
             screen.blit(self.game_over_surface, self.game_over_rect)
             screen.blit(self.final_score_surface, self.final_score_rect)
